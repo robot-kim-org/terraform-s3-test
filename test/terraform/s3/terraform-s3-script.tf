@@ -1,8 +1,10 @@
 terraform {
+  # Exact pin: the Humanitec driver runs this without a lock file. HashiCorp release keys
+  # leaked on 2026-12-05, so only adopt provider releases after verifying them.
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.45, != 5.71.0"
+      version = "5.100.0"
     }
   }
 }
